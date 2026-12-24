@@ -1,0 +1,1494 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Authentic League of Legends Hextech Client Palette */
+    --bg: #010a13;
+    --bg-elev: #091428;
+    --bg-elev-2: #0f1f38;
+    --ink: #010a13;
+    --line: #1e3550;
+    --line-gold: #c89b3c;
+    --gold: #c89b3c;
+    --gold-bright: #f0e6d2;
+    --gold-dim: #785a28;
+    --silver: #0ac8b9;
+    --silver-bright: #7ef9ee;
+    --silver-dim: #0a7f78;
+    --line-silver: #134a59;
+    --parchment: #f0e6d2;
+    --parchment-dim: #a0b0c8;
+    --ember: #0ac8b9;
+    --ember-bright: #5eead4;
+    --emerald: #22c55e;
+    --emerald-bright: #4ade80;
+    --noxus: #dc2626;
+    --void: #a855f7;
+    --shadow: 0 12px 32px rgba(1, 10, 19, 0.7);
+  }
+
+  /* Light Mode Palette — Demacian Petricite & Sunlit Gold */
+  [data-theme='light'] {
+    --bg: #f6f4ef;
+    --bg-elev: #ebe6da;
+    --bg-elev-2: #ffffff;
+    --ink: #0f172a;
+    --line: #d4cab4;
+    --line-gold: #b4852a;
+    --gold: #8c621c;
+    --gold-bright: #3d2807;
+    --gold-dim: #786950;
+    --silver: #0d7a73;
+    --silver-bright: #064e4a;
+    --silver-dim: #526a7a;
+    --line-silver: #9cc6c3;
+    --parchment: #121c2b;
+    --parchment-dim: #4c5d73;
+    --ember: #0284c7;
+    --ember-bright: #0ac8b9;
+    --emerald: #15803d;
+    --emerald-bright: #22c55e;
+    --shadow: none;
+  }
+
+  /* High Contrast Mode */
+  [data-theme='contrast'],
+  [data-theme='high-contrast'] {
+    --bg: #000000;
+    --bg-elev: #0e0e12;
+    --bg-elev-2: #1a1a22;
+    --ink: #000000;
+    --line: #ffffff;
+    --line-gold: #ffd700;
+    --gold: #ffd700;
+    --gold-bright: #ffffff;
+    --gold-dim: #cccccc;
+    --parchment: #ffffff;
+    --parchment-dim: #dddddd;
+    --ember: #00ffff;
+    --ember-bright: #80ffff;
+    --emerald: #00ff66;
+    --emerald-bright: #66ff99;
+    --shadow: none;
+  }
+
+  /* Noxus Crimson Theme Preset */
+  html[data-accent-theme='theme-red']:not([data-theme='light']):not([data-theme='high-contrast']) {
+    --bg: #110608;
+    --bg-elev: #1e0b0f;
+    --bg-elev-2: #2b1016;
+    --line: #541d26;
+    --line-gold: #dc2626;
+    --gold: #f87171;
+    --gold-bright: #fee2e2;
+    --gold-dim: #991b1b;
+    --parchment: #fef2f2;
+    --parchment-dim: #fca5a5;
+    --ember: #dc2626;
+    --ember-bright: #f87171;
+  }
+
+  /* Piltover Hextech Cyan & Freljord Frost Theme Preset */
+  html[data-accent-theme='theme-blue']:not([data-theme='light']):not([data-theme='high-contrast']) {
+    --bg: #050d18;
+    --bg-elev: #0a182b;
+    --bg-elev-2: #102540;
+    --line: #1c3f63;
+    --line-gold: #0ac8b9;
+    --gold: #38bdf8;
+    --gold-bright: #e0f2fe;
+    --gold-dim: #0284c7;
+    --parchment: #f0f9ff;
+    --parchment-dim: #7dd3fc;
+    --ember: #0ac8b9;
+    --ember-bright: #5eead4;
+  }
+
+  /* Piltover Hextech Gold & Demacian Silver Theme Preset */
+  html[data-accent-theme='theme-silver']:not([data-theme='light']):not([data-theme='high-contrast']),
+  html[data-accent-theme='theme-gold']:not([data-theme='light']):not([data-theme='high-contrast']) {
+    --bg: #070c16;
+    --bg-elev: #0d1626;
+    --bg-elev-2: #142238;
+    --ink: #070c16;
+    --line: #233856;
+    --line-gold: #c89b3c;
+    --gold: #c89b3c;
+    --gold-bright: #f0e6d2;
+    --gold-dim: #785a28;
+    --silver: #0ac8b9;
+    --silver-bright: #7ef9ee;
+    --silver-dim: #0a7f78;
+    --line-silver: #1c4c5c;
+    --parchment: #f0e6d2;
+    --parchment-dim: #a0b0c8;
+    --ember: #0ac8b9;
+    --ember-bright: #5eead4;
+  }
+
+  /* Zaun Chemtech Green & Shadow Isles Mist Theme Preset */
+  html[data-accent-theme='theme-green']:not([data-theme='light']):not([data-theme='high-contrast']) {
+    --bg: #05110b;
+    --bg-elev: #0a1f15;
+    --bg-elev-2: #112e20;
+    --line: #1d4d35;
+    --line-gold: #22c55e;
+    --gold: #4ade80;
+    --gold-bright: #dcfce7;
+    --gold-dim: #15803d;
+    --parchment: #ecfdf5;
+    --parchment-dim: #86efac;
+    --ember: #22c55e;
+    --ember-bright: #4ade80;
+  }
+
+  /* Arcane Void & Targonian Twilight Purple Theme Preset */
+  html[data-accent-theme='theme-purple']:not([data-theme='light']):not([data-theme='high-contrast']) {
+    --bg: #0c0617;
+    --bg-elev: #160c29;
+    --bg-elev-2: #21133c;
+    --line: #3b2066;
+    --line-gold: #a855f7;
+    --gold: #c084fc;
+    --gold-bright: #f3e8ff;
+    --gold-dim: #7e22ce;
+    --parchment: #faf5ff;
+    --parchment-dim: #d8b4fe;
+    --ember: #a855f7;
+    --ember-bright: #c084fc;
+  }
+
+  /* Ionian Spirit Blossom Pink Theme Preset */
+  html[data-accent-theme='theme-pink']:not([data-theme='light']):not([data-theme='high-contrast']) {
+    --bg: #130710;
+    --bg-elev: #210c1c;
+    --bg-elev-2: #30122a;
+    --line: #57214c;
+    --line-gold: #ec4899;
+    --gold: #f472b6;
+    --gold-bright: #fce7f3;
+    --gold-dim: #be185d;
+    --parchment: #fdf2f8;
+    --parchment-dim: #f9a8d4;
+    --ember: #ec4899;
+    --ember-bright: #f472b6;
+  }
+
+  /* Shurima Sun-Disc Gold Theme Preset */
+  html[data-accent-theme='theme-yellow']:not([data-theme='light']):not([data-theme='high-contrast']) {
+    --bg: #120d05;
+    --bg-elev: #1f1709;
+    --bg-elev-2: #2e220d;
+    --line: #594218;
+    --line-gold: #eab308;
+    --gold: #facc15;
+    --gold-bright: #fef9c3;
+    --gold-dim: #a16207;
+    --parchment: #fefce8;
+    --parchment-dim: #fde047;
+    --ember: #f59e0b;
+    --ember-bright: #fbbf24;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--parchment);
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Typography & Utility Classes - Runeterra 90s-Inspired RPG Serif & Clean Sans */
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.03em;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* League of Legends Hextech Client Surfaces & Chamfered Controls */
+.hextech-panel {
+  background: linear-gradient(180deg, rgba(9, 20, 40, 0.94) 0%, rgba(1, 10, 19, 0.96) 100%);
+  border: 1px solid rgba(120, 90, 40, 0.65);
+  box-shadow: inset 0 1px 0 rgba(200, 155, 60, 0.14), 0 10px 28px rgba(1, 10, 19, 0.65);
+  border-radius: 0.375rem;
+}
+
+.hextech-chamfer {
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.hextech-btn-play {
+  background: linear-gradient(180deg, #102a46 0%, #09182e 100%);
+  color: #f0e6d2;
+  border: 1.5px solid #c89b3c;
+  box-shadow: inset 0 0 12px rgba(10, 200, 185, 0.25), 0 0 16px rgba(10, 200, 185, 0.22);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: all 0.16s ease;
+}
+
+.hextech-btn-play:hover {
+  background: linear-gradient(180deg, #153c61 0%, #0c2544 100%);
+  border-color: #0ac8b9;
+  color: #ffffff;
+  box-shadow: inset 0 0 16px rgba(10, 200, 185, 0.42), 0 0 20px rgba(10, 200, 185, 0.38);
+}
+
+.hextech-btn-gold {
+  background: linear-gradient(180deg, #d3a648 0%, #a57c2a 100%);
+  color: #010a13;
+  border: 1px solid #f0e6d2;
+  border-radius: 0.25rem;
+  box-shadow: 0 2px 12px rgba(200, 155, 60, 0.25);
+  transition: all 0.15s ease;
+}
+
+.hextech-btn-gold:hover {
+  background: linear-gradient(180deg, #e2b85c 0%, #be9035 100%);
+  box-shadow: 0 0 16px rgba(200, 155, 60, 0.45);
+}
+
+.hextech-nav-item {
+  position: relative;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.hextech-nav-item[data-active='true']::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #0ac8b9 30%, #c89b3c 70%, transparent 100%);
+  box-shadow: 0 0 10px rgba(10, 200, 185, 0.75);
+}
+
+/* Hextech Beveled RPG Buttons */
+.btn {
+  background-color: var(--bg-elev-2);
+  color: var(--parchment);
+  border: 1px solid rgba(120, 90, 40, 0.6);
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: inset 0 1px 0 rgba(240, 230, 210, 0.06);
+}
+
+.btn:hover {
+  background-color: #132847;
+  border-color: #c89b3c;
+  color: #f0e6d2;
+  box-shadow: 0 0 12px rgba(200, 155, 60, 0.26);
+}
+
+.btn.solid {
+  background: linear-gradient(180deg, #163154 0%, #0b1c33 100%);
+  color: #f0e6d2;
+  border: 1px solid #c89b3c;
+  box-shadow: 0 0 12px rgba(200, 155, 60, 0.22);
+}
+
+.btn.solid:hover {
+  background: linear-gradient(180deg, #1d4270 0%, #10294a 100%);
+  border-color: #0ac8b9;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(10, 200, 185, 0.35);
+}
+
+.btn.ember {
+  background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+  color: #fef2f2;
+  border: 1px solid #ef4444;
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.25);
+}
+
+.btn.ember:hover {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  border-color: #f87171;
+}
+
+.btn.small {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* Tags & Badges - Hextech Inlaid Borders */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.6875rem;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background-color: var(--bg-elev);
+  color: var(--parchment-dim);
+}
+
+.tag.gold {
+  border-color: var(--line-gold);
+  color: var(--gold-bright);
+  background-color: rgba(200, 155, 60, 0.14);
+}
+
+.tag.ember {
+  border-color: #b91c1c;
+  color: #fca5a5;
+  background-color: rgba(127, 29, 29, 0.45);
+}
+
+/* Clean UI Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.15s ease-out forwards;
+}
+
+/* =========================================================================
+   AMBIENT VFX PARTICLE ANIMATIONS (Leaves, Snow, Petals, Rain, Embers, Runes)
+   ========================================================================= */
+
+@keyframes leafFall {
+  0% {
+    transform: translateY(-40px) translateX(0) rotate(0deg) scale(0.9);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(50vh) translateX(var(--drift, 45px)) rotate(180deg) scale(1.05);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(105vh) translateX(calc(var(--drift, 45px) * -0.5)) rotate(360deg) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translateY(-30px) translateX(0) rotate(0deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(105vh) translateX(var(--drift, 35px)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translateY(-30px) translateX(0) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(50vh) translateX(calc(var(--drift, 45px) * 1.5)) rotate(180deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(105vh) translateX(var(--drift, 45px)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes rainFall {
+  0% {
+    transform: translateY(-60px) translateX(0);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(105vh) translateX(-35px);
+    opacity: 0.2;
+  }
+}
+
+@keyframes runeFloat {
+  0% {
+    transform: translateY(-30px) translateX(0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(50vh) translateX(var(--drift, 35px)) rotate(12deg) scale(1.15);
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(105vh) translateX(calc(var(--drift, 35px) * -0.6)) rotate(-12deg) scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes coinFall {
+  0% {
+    transform: translateY(-40px) translateX(0) rotateY(0deg) scale(0.8);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(50vh) translateX(var(--drift, 40px)) rotateY(180deg) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) translateX(calc(var(--drift, 40px) * -0.5)) rotateY(360deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes dustFloat {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0.2;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-105vh) translateX(var(--drift, 50px)) scale(1.3);
+    opacity: 0;
+  }
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-105vh) translateX(var(--drift, 25px));
+    opacity: 0;
+  }
+}
+
+@keyframes thunderLightning {
+  0%, 93%, 96%, 100% { opacity: 0; }
+  94%, 95% { opacity: 0.18; background-color: #0ac8b9; }
+}
+
+.thunder-overlay {
+  animation: thunderLightning 10s infinite ease-in-out;
+}
+
+/* Utility to completely hide scrollbar while preserving scrolling */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scrollbar styling - Hextech Slate & Gold */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--line-gold);
+}
+
+/* =========================================================================
+   RUNETERRA CHAMPION AURAS FOR CHARACTERS
+   ========================================================================= */
+
+.aura-silver {
+  border: 2px solid #cbd5e1 !important;
+  box-shadow: 0 0 12px rgba(203, 213, 225, 0.25) !important;
+}
+
+.aura-gold {
+  border: 2px solid #c89b3c !important;
+  box-shadow: 0 0 14px rgba(200, 155, 60, 0.35) !important;
+}
+
+.aura-flame {
+  border: 2px solid #dc2626 !important;
+  box-shadow: 0 0 14px rgba(220, 38, 38, 0.35) !important;
+}
+
+.aura-sapphire {
+  border: 2px solid #0ac8b9 !important;
+  box-shadow: 0 0 14px rgba(10, 200, 185, 0.35) !important;
+}
+
+.aura-void {
+  border: 2px solid #a855f7 !important;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.38) !important;
+}
+
+.aura-emerald {
+  border: 2px solid #22c55e !important;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.35) !important;
+}
+
+.aura-lightning {
+  border: 2px solid #38bdf8 !important;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.38) !important;
+}
+
+.aura-blood {
+  border: 2px solid #be123c !important;
+  box-shadow: 0 0 14px rgba(190, 18, 60, 0.38) !important;
+}
+
+.aura-celestial {
+  border: 2px solid #facc15 !important;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.4) !important;
+}
+
+/* =========================================================================
+   LEAGUE OF LEGENDS HEXTECH CLIENT VFX (Lightweight Compositor Animations)
+   ========================================================================= */
+
+.hextech-btn-play,
+.hextech-btn-gold,
+.btn.solid,
+.hextech-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.hextech-btn-play::before,
+.hextech-btn-gold::before,
+.btn.solid::before,
+.hextech-sheen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(10, 200, 185, 0.16) 40%,
+    rgba(240, 230, 210, 0.36) 52%,
+    rgba(200, 155, 60, 0.16) 65%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.hextech-btn-play:hover::before,
+.hextech-btn-gold:hover::before,
+.btn.solid:hover::before,
+.hextech-sheen:hover::before {
+  left: 155%;
+}
+
+.hextech-card-hover {
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.22s ease;
+}
+
+.hextech-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(10, 200, 185, 0.72);
+  box-shadow: 0 8px 24px rgba(1, 10, 19, 0.75), 0 0 16px rgba(10, 200, 185, 0.22), inset 0 1px 0 rgba(200, 155, 60, 0.22);
+}
+
+/* Floating Arcane Hextech Motes */
+@keyframes arcaneMoteFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  82% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--mote-dx, 26px), -95vh, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.arcane-mote {
+  will-change: transform, opacity;
+  animation: arcaneMoteFloat var(--mote-dur, 18s) linear var(--mote-delay, 0s) infinite;
+}
+
+/* Crisp Hextech Transition Flashes */
+@keyframes hextechTabSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes hextechDicePulse {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes hextechCritFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes hextechLevelUpBeam {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  80% {
+    opacity: 0.95;
+    transform: translateY(-6px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) scale(1.03);
+  }
+}
+
+.animate-hextech-tab {
+  animation: hextechTabSweep 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hextech-dice {
+  animation: hextechDicePulse 0.48s ease-out forwards;
+}
+
+.animate-hextech-crit {
+  animation: hextechCritFlash 0.92s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hextech-levelup {
+  animation: hextechLevelUpBeam 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* League of Legends Floating Combat Feedback Numbers */
+@keyframes floatingCombatNumber {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.7);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.16);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(-50%, -22px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -52px) scale(0.92);
+  }
+}
+
+.combat-float-number {
+  will-change: transform, opacity;
+  animation: floatingCombatNumber 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 10px rgba(0, 0, 0, 0.85);
+}
+
+/* League Health Bar Segmented Ticks */
+.league-hp-segments {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 18px,
+    rgba(1, 10, 19, 0.42) 18px,
+    rgba(1, 10, 19, 0.42) 20px
+  );
+}
+
+/* League of Legends Battle Arena Fight VFX */
+@keyframes arenaScreenShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-6px, 3px, 0); }
+  30% { transform: translate3d(6px, -4px, 0); }
+  45% { transform: translate3d(-5px, -2px, 0); }
+  60% { transform: translate3d(4px, 3px, 0); }
+  75% { transform: translate3d(-2px, 1px, 0); }
+}
+
+.arena-screen-shake {
+  animation: arenaScreenShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes combatHitFlashPhysical {
+  0% { opacity: 0.95; transform: scale(0.85) rotate(-18deg); }
+  45% { opacity: 0.8; transform: scale(1.12) rotate(0deg); }
+  100% { opacity: 0; transform: scale(1.28) rotate(8deg); }
+}
+
+@keyframes combatHitFlashMagic {
+  0% { opacity: 0.95; transform: scale(0.6); }
+  50% { opacity: 0.85; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+
+@keyframes combatShieldShimmer {
+  0% { opacity: 0.9; transform: scale(0.9); }
+  50% { opacity: 0.7; transform: scale(1.06); }
+  100% { opacity: 0; transform: scale(1.14); }
+}
+
+@keyframes combatCardRecoil {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-5px, 0, 0); }
+  60% { transform: translate3d(4px, 0, 0); }
+}
+
+.vfx-slash-burst {
+  animation: combatHitFlashPhysical 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.vfx-spell-burst {
+  animation: combatHitFlashMagic 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.vfx-shield-shimmer {
+  animation: combatShieldShimmer 0.62s ease-out forwards;
+}
+
+.vfx-card-recoil {
+  animation: combatCardRecoil 0.32s ease-out both;
+}
+
+/* Battle Pass Glowing Progress Shimmer */
+@keyframes battlePassGlowSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+.bp-progress-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: battlePassGlowSweep 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Reduced Motion & High Contrast Safety Overrides */
+html[data-reduced-motion='true'] *,
+html[data-theme='high-contrast'] *,
+html[data-theme='contrast'] * {
+  scroll-behavior: auto !important;
+}
+
+html[data-reduced-motion='true'] .hextech-btn-play::before,
+html[data-reduced-motion='true'] .hextech-btn-gold::before,
+html[data-reduced-motion='true'] .btn.solid::before,
+html[data-reduced-motion='true'] .hextech-sheen::before,
+html[data-reduced-motion='true'] .bp-progress-sheen::after,
+html[data-theme='high-contrast'] .hextech-btn-play::before,
+html[data-theme='high-contrast'] .hextech-btn-gold::before,
+html[data-theme='high-contrast'] .btn.solid::before,
+html[data-theme='high-contrast'] .hextech-sheen::before,
+html[data-theme='high-contrast'] .bp-progress-sheen::after {
+  display: none !important;
+}
+
+html[data-reduced-motion='true'] .arcane-mote,
+html[data-reduced-motion='true'] .thunder-overlay,
+html[data-reduced-motion='true'] .arena-screen-shake,
+html[data-reduced-motion='true'] .vfx-card-recoil,
+html[data-theme='high-contrast'] .arcane-mote,
+html[data-theme='high-contrast'] .thunder-overlay,
+html[data-theme='high-contrast'] .arena-screen-shake,
+html[data-theme='high-contrast'] .vfx-card-recoil {
+  display: none !important;
+  animation: none !important;
+}
+
+html[data-reduced-motion='true'] .arena-screen-shake,
+html[data-reduced-motion='true'] .vfx-card-recoil,
+html[data-theme='high-contrast'] .arena-screen-shake,
+html[data-theme='high-contrast'] .vfx-card-recoil {
+  display: block !important;
+  animation: none !important;
+}
+
+html[data-reduced-motion='true'] .hextech-card-hover:hover,
+html[data-theme='high-contrast'] .hextech-card-hover:hover {
+  transform: none !important;
+}
+
+/* =========================================================================
+   LIVING WARZONE ARENA AMBIENT OVERLAYS & INTERACTIVE DICE TRAY ANIMATIONS
+   ========================================================================= */
+
+@keyframes arenaAmbientSnow {
+  0% {
+    transform: translate3d(0, -10%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 28px), 260px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes arenaAmbientEmber {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, -22px), -230px, 0) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes arenaAmbientSpore {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  70% {
+    transform: translate3d(var(--drift-x, 30px), -140px, 0) scale(1.15);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift-x, 30px) * -0.5), -220px, 0) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes arenaAmbientMist {
+  0% {
+    transform: translate3d(-12%, 0, 0) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(14%, -8px, 0) scale(1.08);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-12%, 0, 0) scale(1);
+    opacity: 0.25;
+  }
+}
+
+@keyframes arenaAmbientSunbeam {
+  0%, 100% {
+    transform: rotate(16deg) translate3d(-6px, 0, 0);
+    opacity: 0.24;
+  }
+  50% {
+    transform: rotate(16deg) translate3d(14px, 0, 0);
+    opacity: 0.45;
+  }
+}
+
+@keyframes arenaDieTumble {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-16deg) scale(1.14);
+  }
+  65% {
+    transform: rotate(18deg) scale(0.94);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes arenaImpactPop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.75);
+  }
+  28% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.arena-ambient-snow {
+  will-change: transform, opacity;
+  animation: arenaAmbientSnow var(--dur, 7s) linear var(--delay, 0s) infinite;
+}
+
+.arena-ambient-ember {
+  will-change: transform, opacity;
+  animation: arenaAmbientEmber var(--dur, 6s) ease-out var(--delay, 0s) infinite;
+}
+
+.arena-ambient-spore {
+  will-change: transform, opacity;
+  animation: arenaAmbientSpore var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.arena-ambient-mist {
+  will-change: transform, opacity;
+  animation: arenaAmbientMist var(--dur, 14s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.arena-ambient-sunbeam {
+  will-change: transform, opacity;
+  animation: arenaAmbientSunbeam var(--dur, 10s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.arena-die-tumble {
+  animation: arenaDieTumble 0.36s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.arena-impact-pop {
+  animation: arenaImpactPop 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes corruptionStaticFlicker {
+  0%, 100% {
+    opacity: 0.42;
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    opacity: 0.72;
+    transform: translate3d(-1px, 1px, 0);
+  }
+  45% {
+    opacity: 0.5;
+    transform: translate3d(1px, -1px, 0);
+  }
+  70% {
+    opacity: 0.85;
+    transform: translate3d(0, 1px, 0);
+  }
+}
+
+@keyframes eternalCalloutEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(32px, -6px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.corruption-static-edge {
+  will-change: opacity, transform;
+  animation: corruptionStaticFlicker 2.4s steps(4, end) infinite;
+}
+
+.eternal-callout-enter {
+  will-change: opacity, transform;
+  animation: eternalCalloutEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+html[data-reduced-motion='true'] .arena-ambient-snow,
+html[data-reduced-motion='true'] .arena-ambient-ember,
+html[data-reduced-motion='true'] .arena-ambient-spore,
+html[data-reduced-motion='true'] .arena-ambient-mist,
+html[data-reduced-motion='true'] .arena-ambient-sunbeam,
+html[data-reduced-motion='true'] .arena-die-tumble,
+html[data-reduced-motion='true'] .arena-impact-pop,
+html[data-reduced-motion='true'] .corruption-static-edge,
+html[data-reduced-motion='true'] .eternal-callout-enter,
+html[data-reduced-motion='true'] .solo-battle-shake,
+html[data-reduced-motion='true'] .solo-battle-shake-heavy,
+html[data-reduced-motion='true'] .solo-dmg-float,
+html[data-reduced-motion='true'] .solo-vfx-particle,
+html[data-reduced-motion='true'] .solo-vfx-slash,
+html[data-reduced-motion='true'] .solo-vfx-rune-ring,
+html[data-reduced-motion='true'] .solo-banner-slam,
+html[data-reduced-motion='true'] .solo-portrait-glow,
+html[data-reduced-motion='true'] .solo-travel-bob,
+html[data-reduced-motion='true'] .solo-ambush-flash {
+  animation: none !important;
+}
+
+/* ============================================================================
+   SOLO PLAY: EPIC ARCADE BATTLE VFX & FINAL FANTASY OVERWORLD TRAVEL
+   ============================================================================ */
+
+@keyframes soloBattleShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-6px, 3px, 0); }
+  40% { transform: translate3d(6px, -3px, 0); }
+  60% { transform: translate3d(-4px, -2px, 0); }
+  80% { transform: translate3d(4px, 2px, 0); }
+}
+
+@keyframes soloBattleShakeHeavy {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  15% { transform: translate3d(-11px, 5px, 0) rotate(-0.6deg); }
+  30% { transform: translate3d(11px, -5px, 0) rotate(0.6deg); }
+  45% { transform: translate3d(-9px, -4px, 0) rotate(-0.4deg); }
+  60% { transform: translate3d(8px, 4px, 0) rotate(0.4deg); }
+  80% { transform: translate3d(-4px, 2px, 0) rotate(0deg); }
+}
+
+@keyframes soloDmgFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 12px, 0) scale(0.55);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(-50%, -14px, 0) scale(1.22);
+  }
+  45% {
+    opacity: 1;
+    transform: translate3d(-50%, -34px, 0) scale(1.0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -74px, 0) scale(0.92);
+  }
+}
+
+@keyframes soloVfxParticle {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--px, 40px), var(--py, -40px), 0) scale(0.2);
+  }
+}
+
+@keyframes soloVfxSlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-25deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.15) rotate(-18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35) rotate(-12deg);
+  }
+}
+
+@keyframes soloVfxRuneRing {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.55) rotate(130deg);
+  }
+}
+
+@keyframes soloBannerSlam {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scale(1.38);
+  }
+  16% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) scale(0.96);
+  }
+}
+
+@keyframes soloPortraitGoldGlow {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(200, 155, 60, 0.35), inset 0 0 12px rgba(200, 155, 60, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(250, 204, 21, 0.58), inset 0 0 18px rgba(10, 200, 185, 0.22);
+  }
+}
+
+@keyframes soloTravelBob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+
+@keyframes soloAmbushFlash {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.58; }
+}
+
+.solo-battle-shake {
+  will-change: transform;
+  animation: soloBattleShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.solo-battle-shake-heavy {
+  will-change: transform;
+  animation: soloBattleShakeHeavy 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.solo-dmg-float {
+  will-change: transform, opacity;
+  animation: soloDmgFloat 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.solo-vfx-particle {
+  will-change: transform, opacity;
+  animation: soloVfxParticle 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.solo-vfx-slash {
+  will-change: transform, opacity;
+  animation: soloVfxSlash 0.42s ease-out forwards;
+}
+
+.solo-vfx-rune-ring {
+  will-change: transform, opacity;
+  animation: soloVfxRuneRing 0.65s ease-out forwards;
+}
+
+.solo-banner-slam {
+  will-change: transform, opacity;
+  animation: soloBannerSlam 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.solo-portrait-glow {
+  animation: soloPortraitGoldGlow 3.2s ease-in-out infinite;
+}
+
+.solo-travel-bob {
+  will-change: transform;
+  animation: soloTravelBob 0.44s ease-in-out infinite;
+}
+
+.solo-ambush-flash {
+  will-change: opacity;
+  animation: soloAmbushFlash 0.55s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcane-mote,
+  .thunder-overlay,
+  .arena-screen-shake,
+  .vfx-card-recoil,
+  .bp-progress-sheen::after,
+  .hextech-btn-play::before,
+  .hextech-btn-gold::before,
+  .btn.solid::before,
+  .hextech-sheen::before,
+  .arena-ambient-snow,
+  .arena-ambient-ember,
+  .arena-ambient-spore,
+  .arena-ambient-mist,
+  .arena-ambient-sunbeam,
+  .arena-die-tumble,
+  .arena-impact-pop,
+  .corruption-static-edge,
+  .eternal-callout-enter,
+  .solo-battle-shake,
+  .solo-battle-shake-heavy,
+  .solo-dmg-float,
+  .solo-vfx-particle,
+  .solo-vfx-slash,
+  .solo-vfx-rune-ring,
+  .solo-banner-slam,
+  .solo-portrait-glow,
+  .solo-travel-bob,
+  .solo-ambush-flash {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* =====================================================================
+ * PLAYER PROFILE VFX AURAS & ANIMATED RINGS (Tavern, HUD & World Map)
+ * ===================================================================== */
+@keyframes vfxHextechPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(10, 200, 185, 0.55), 0 0 20px rgba(10, 200, 185, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(94, 234, 212, 0.9), 0 0 32px rgba(10, 200, 185, 0.45);
+  }
+}
+
+@keyframes vfxGoldRadiant {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.6), 0 0 24px rgba(200, 155, 60, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(253, 224, 71, 0.95), 0 0 36px rgba(250, 204, 21, 0.5);
+  }
+}
+
+@keyframes vfxVoidCrack {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.65), 0 0 24px rgba(126, 34, 206, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(192, 132, 252, 0.95), 0 0 38px rgba(147, 51, 234, 0.55);
+  }
+}
+
+@keyframes vfxFrostGlint {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.6), 0 0 22px rgba(14, 165, 233, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(186, 230, 253, 0.95), 0 0 34px rgba(56, 189, 248, 0.5);
+  }
+}
+
+@keyframes vfxEmberFlicker {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(249, 115, 22, 0.65), 0 0 24px rgba(220, 38, 38, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(251, 146, 60, 0.95), 0 0 36px rgba(239, 68, 68, 0.55);
+  }
+}
+
+@keyframes vfxBlossomGlow {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(244, 114, 182, 0.6), 0 0 24px rgba(10, 200, 185, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(249, 168, 212, 0.95), 0 0 36px rgba(45, 212, 191, 0.45);
+  }
+}
+
+@keyframes vfxCelestialPulse {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(129, 140, 248, 0.7), 0 0 26px rgba(250, 204, 21, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(165, 180, 252, 0.98), 0 0 40px rgba(129, 140, 248, 0.55);
+  }
+}
+
+@keyframes vfxOrbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.vfx-avatar-hextech {
+  animation: vfxHextechPulse 2.4s ease-in-out infinite;
+}
+.vfx-avatar-gold {
+  animation: vfxGoldRadiant 2.6s ease-in-out infinite;
+}
+.vfx-avatar-void {
+  animation: vfxVoidCrack 2.1s ease-in-out infinite;
+}
+.vfx-avatar-frost {
+  animation: vfxFrostGlint 2.8s ease-in-out infinite;
+}
+.vfx-avatar-ember {
+  animation: vfxEmberFlicker 1.9s ease-in-out infinite;
+}
+.vfx-avatar-blossom {
+  animation: vfxBlossomGlow 2.7s ease-in-out infinite;
+}
+.vfx-avatar-celestial {
+  animation: vfxCelestialPulse 2.5s ease-in-out infinite;
+}
+.vfx-orbit-ring {
+  border: 1.5px dashed transparent;
+  animation: vfxOrbitSpin 8s linear infinite;
+}
+
+/* Champion / Villain Reactive Alignment VFX */
+@keyframes vfxAlignChampion {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(10, 200, 185, 0.45), 0 0 30px rgba(250, 204, 21, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(10, 200, 185, 0.85), 0 0 42px rgba(250, 204, 21, 0.42);
+  }
+}
+
+@keyframes vfxAlignVillain {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(244, 63, 94, 0.5), 0 0 30px rgba(147, 51, 234, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(244, 63, 94, 0.9), 0 0 44px rgba(147, 51, 234, 0.52);
+  }
+}
+
+.vfx-align-champion {
+  animation: vfxAlignChampion 2.4s ease-in-out infinite;
+}
+
+.vfx-align-valiant {
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.32);
+}
+
+.vfx-align-villain {
+  animation: vfxAlignVillain 2.1s ease-in-out infinite;
+}
+
+.vfx-align-ruthless {
+  box-shadow: 0 0 14px rgba(225, 29, 72, 0.36);
+}
+
+/* Co-op Live Combat VFX (Floating Numbers, Hit Flashes, Critical Bursts & Heals) */
+@keyframes coopVfxFloatPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.7);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -14px) scale(1.16);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -44px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -68px) scale(0.92);
+  }
+}
+
+@keyframes coopVfxHitFlash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.9), inset 0 0 36px rgba(244, 63, 94, 0.55);
+    transform: translateX(0);
+  }
+  22% {
+    transform: translateX(-6px);
+  }
+  45% {
+    transform: translateX(6px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0), inset 0 0 0 rgba(244, 63, 94, 0);
+    transform: translateX(0);
+  }
+}
+
+@keyframes coopVfxCritBurst {
+  0% {
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.95), inset 0 0 46px rgba(250, 204, 21, 0.55);
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.015) translateX(-7px);
+  }
+  50% {
+    transform: scale(0.995) translateX(7px);
+  }
+  100% {
+    box-shadow: 0 0 28px 6px rgba(250, 204, 21, 0), inset 0 0 0 rgba(250, 204, 21, 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes coopVfxHealFlash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8), inset 0 0 34px rgba(16, 185, 129, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 22px 4px rgba(16, 185, 129, 0), inset 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.coop-vfx-float-pop {
+  animation: coopVfxFloatPop 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.coop-vfx-hit-flash {
+  animation: coopVfxHitFlash 0.48s ease-out;
+}
+
+.coop-vfx-crit-burst {
+  animation: coopVfxCritBurst 0.62s ease-out;
+}
+
+.coop-vfx-heal-flash {
+  animation: coopVfxHealFlash 0.65s ease-out;
+}
+
+

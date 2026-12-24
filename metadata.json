@@ -1,0 +1,8 @@
+{
+  "name": "Remix Adventures in Runeterra",
+  "description": "A comprehensive RPG campaign manager and companion app for Adventures in Dragorthia with authentication, real-time analytics, and persistent campaign state.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

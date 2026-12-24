@@ -1,0 +1,458 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "theme": { "type": "string", "enum": ["dark", "light", "high-contrast"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid"]
+    },
+    "Character": {
+      "title": "Character",
+      "description": "Adventurer character sheet in Dragorthia",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "player": { "type": "string" },
+        "race": { "type": "string" },
+        "className": { "type": "string" },
+        "level": { "type": "number" },
+        "hp": { "type": "number" },
+        "maxHp": { "type": "number" },
+        "ac": { "type": "number" },
+        "userId": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Shared party campaign state",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "notes": { "type": "string" },
+        "dmNotes": { "type": "string" }
+      },
+      "required": ["id"]
+    },
+    "SeasonTrailer": {
+      "title": "SeasonTrailer",
+      "description": "Admin-published campaign season trailer metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "season": { "type": "string" },
+        "sourceType": { "type": "string", "enum": ["chunks", "url"] },
+        "audioSourceType": { "type": "string", "enum": ["none", "chunks", "url"] }
+      },
+      "required": ["id", "title", "sourceType"]
+    },
+    "MediaChunk": {
+      "title": "MediaChunk",
+      "description": "Binary media chunk for uploaded trailer video or audio",
+      "type": "object",
+      "properties": {
+        "index": { "type": "number" }
+      },
+      "required": ["index"]
+    },
+    "ItemImage": {
+      "title": "ItemImage",
+      "description": "Custom compressed cloud artwork for Villain portraits, Battle Pass tiers, compendium items, and World Book covers (1 Firestore document per image)",
+      "type": "object",
+      "properties": {
+        "itemKey": { "type": "string" },
+        "itemName": { "type": "string" },
+        "dataUrl": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["itemKey", "dataUrl"]
+    },
+    "BattlePass": {
+      "title": "BattlePass",
+      "description": "Season Battle Pass configuration, tiers, XP, and claims",
+      "type": "object",
+      "properties": {
+        "seasonName": { "type": "string" },
+        "totalXp": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["seasonName", "totalXp"]
+    },
+    "CoopPlayerProfile": {
+      "title": "CoopPlayerProfile",
+      "description": "Google-authenticated Co-op Multiplayer player profile with username, avatar, and linked character showcase",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "bio": { "type": "string" },
+        "characterId": { "type": "string" },
+        "characterName": { "type": "string" },
+        "characterClass": { "type": "string" },
+        "characterRace": { "type": "string" },
+        "characterLevel": { "type": "number" },
+        "characterHp": { "type": "number" },
+        "characterMaxHp": { "type": "number" },
+        "characterAc": { "type": "number" },
+        "characterGold": { "type": "number" },
+        "profileComplete": { "type": "boolean" },
+        "profileVfx": { "type": "string" },
+        "mapRegionId": { "type": "string" },
+        "mapX": { "type": "number" },
+        "mapY": { "type": "number" },
+        "alignmentScore": { "type": "number" },
+        "alignmentPerkApplied": { "type": "string" },
+        "npcTrust": { "type": "object" },
+        "completedTrustQuests": { "type": "array", "items": { "type": "string" } },
+        "completedWorldEncounters": { "type": "array", "items": { "type": "string" } },
+        "online": { "type": "boolean" },
+        "createdAt": { "type": "number" },
+        "lastSeenAt": { "type": "number" }
+      },
+      "required": ["uid", "username", "profileComplete"]
+    },
+    "CoopUserBan": {
+      "title": "CoopUserBan",
+      "description": "Admin moderation ban record for temporary or permanent Co-op Multiplayer restriction",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "active": { "type": "boolean" },
+        "type": { "type": "string", "enum": ["temporary", "permanent"] },
+        "reason": { "type": "string" },
+        "issuedBy": { "type": "string" },
+        "issuedAt": { "type": "number" },
+        "expiresAt": { "type": "number" }
+      },
+      "required": ["uid", "active", "type", "reason", "issuedAt"]
+    },
+    "CoopTavernMessage": {
+      "title": "CoopTavernMessage",
+      "description": "Real-time Multiplayer Social Tavern chat, shared tale, recruitment post, or admin announcement",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "type": { "type": "string", "enum": ["chat", "story", "recruit", "admin"] },
+        "title": { "type": "string" },
+        "text": { "type": "string" },
+        "partyId": { "type": "string" },
+        "characterLevel": { "type": "number" },
+        "characterClass": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "uid", "username", "type", "text", "createdAt"]
+    },
+    "CoopParty": {
+      "title": "CoopParty",
+      "description": "Real-time Co-op Multiplayer party session with real-player members, destination voting, quests, and synchronized combat rolls",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "leaderUid": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "status": { "type": "string", "enum": ["lobby", "exploring", "voting", "combat", "completed"] },
+        "maxMembers": { "type": "number" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "currentRegion": { "type": "string" },
+        "currentSceneId": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "name", "leaderUid", "status", "maxMembers", "memberUids"]
+    },
+    "CoopPartyInvite": {
+      "title": "CoopPartyInvite",
+      "description": "Real-player-only Co-op party recruitment invitation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "fromUid": { "type": "string" },
+        "fromUsername": { "type": "string" },
+        "toUid": { "type": "string" },
+        "toUsername": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "partyId", "fromUid", "toUid", "status", "createdAt"]
+    },
+    "CoopPvpMatch": {
+      "title": "CoopPvpMatch",
+      "description": "Consented Party vs. Party PvP match in Co-op Story with dual-leader approval, synchronized turns, Fight/Flee actions, bonus XP, and winner item spoils",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "initiatorUid": { "type": "string" },
+        "challengerPartyId": { "type": "string" },
+        "defenderPartyId": { "type": "string" },
+        "challengerLeaderApproved": { "type": "boolean" },
+        "defenderLeaderApproved": { "type": "boolean" },
+        "participantUids": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["pending_consent", "declined", "active", "loot_selection", "completed"] },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "initiatorUid", "challengerPartyId", "defenderPartyId", "participantUids", "status", "createdAt"]
+    },
+    "CoopWorldBossEvent": {
+      "title": "CoopWorldBossEvent",
+      "description": "Recurring 4-hour Villain World Mini-Boss event with hardcore one-attempt lockout on player death and special loot drops",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "cycleId": { "type": "number" },
+        "villainId": { "type": "string" },
+        "villainName": { "type": "string" },
+        "hp": { "type": "number" },
+        "maxHp": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "defeated"] },
+        "startedAt": { "type": "number" },
+        "endsAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "cycleId", "villainId", "villainName", "hp", "maxHp", "status", "startedAt", "endsAt"]
+    },
+    "CoopDirectMessage": {
+      "title": "CoopDirectMessage",
+      "description": "Direct 1-on-1 message exchanged between two signed-in players who meet on the Co-op Runeterra World Map",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "pairId": { "type": "string" },
+        "participantUids": { "type": "array", "items": { "type": "string" } },
+        "fromUid": { "type": "string" },
+        "fromUsername": { "type": "string" },
+        "fromAvatarUrl": { "type": "string" },
+        "fromProfileVfx": { "type": "string" },
+        "toUid": { "type": "string" },
+        "toUsername": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "pairId", "participantUids", "fromUid", "toUid", "text", "createdAt"]
+    },
+    "CoopTrade": {
+      "title": "CoopTrade",
+      "description": "Live player-to-player Item and Gold Gears trade session initiated from the Co-op World Map",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "initiatorUid": { "type": "string" },
+        "targetUid": { "type": "string" },
+        "participantUids": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["open", "completed", "cancelled"] },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "initiatorUid", "targetUid", "participantUids", "status", "createdAt"]
+    },
+    "CoopWorldEvent": {
+      "title": "CoopWorldEvent",
+      "description": "Admin-published custom world event including holidays, festivals, special boss encounters, flash sales, and roadmaps",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["holiday", "festival", "boss_encounter", "flash_sale", "roadmap"] },
+        "status": { "type": "string", "enum": ["live", "scheduled", "ended"] },
+        "summary": { "type": "string" },
+        "details": { "type": "string" },
+        "startsAt": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "title", "category", "status", "summary", "createdAt"]
+    },
+    "CoopGuild": {
+      "title": "CoopGuild",
+      "description": "Permanent player-founded Runeterra guild (up to 50 members) with custom World Map HQ, emblem, lore, bank, storage, private bar, and news",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "tag": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "maxMembers": { "type": "number" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "hqRegionId": { "type": "string" },
+        "hqX": { "type": "number" },
+        "hqY": { "type": "number" },
+        "hqPlaced": { "type": "boolean" },
+        "bankGold": { "type": "number" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "name", "ownerUid", "maxMembers", "memberUids", "createdAt"]
+    },
+    "HelpSupportTicket": {
+      "title": "HelpSupportTicket",
+      "description": "Player support request sent from the universal Help menu directly to the Admin Console",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "category": { "type": "string", "enum": ["bug", "account", "gameplay", "guild_event", "other"] },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "replied", "resolved"] },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "uid", "username", "subject", "message", "status", "createdAt"]
+    },
+    "HostedSession": {
+      "title": "HostedSession",
+      "description": "Session-scoped custom DM adventure with isolated chapters, NPCs, connected players, encounters, dice overrides, and invite management",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "inviteCode": { "type": "string", "minLength": 6, "maxLength": 6 },
+        "inviteRevoked": { "type": "boolean" },
+        "hasPassword": { "type": "boolean" },
+        "passcodeHash": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "kickedUids": { "type": "array" },
+        "players": { "type": "object" },
+        "scenes": { "type": "array" },
+        "activeSceneId": { "type": "string" },
+        "npcs": { "type": "array" },
+        "activeEncounter": { "type": "object" },
+        "diceOverrides": { "type": "array" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "name", "hostId", "hostName", "inviteCode", "inviteRevoked", "hasPassword", "memberUids", "kickedUids", "players", "scenes", "activeSceneId", "npcs", "diceOverrides", "createdAt", "updatedAt"]
+    },
+    "SessionInvite": {
+      "title": "SessionInvite",
+      "description": "6-character invite code lookup record pointing to a specific HostedSession without exposing list queries",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 6, "maxLength": 6 },
+        "sessionId": { "type": "string" },
+        "sessionName": { "type": "string" },
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "hasPassword": { "type": "boolean" },
+        "passcodeHash": { "type": "string" },
+        "revoked": { "type": "boolean" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["code", "sessionId", "sessionName", "hostId", "hostName", "hasPassword", "revoked", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/campaigns/{campaignId}": {
+      "schema": "Campaign",
+      "description": "Shared campaign state"
+    },
+    "/campaigns/{campaignId}/itemImages/{itemKey}": {
+      "schema": "ItemImage",
+      "description": "Custom artwork for Villain portraits, Battle Pass tiers, compendium items, and World Book covers"
+    },
+    "/campaigns/{campaignId}/battlePass/{seasonId}": {
+      "schema": "BattlePass",
+      "description": "Season Battle Pass tiers, progress, and claimed rewards"
+    },
+    "/campaigns/{campaignId}/trailers/{trailerId}": {
+      "schema": "SeasonTrailer",
+      "description": "Season trailer metadata"
+    },
+    "/campaigns/{campaignId}/trailers/{trailerId}/chunks/{chunkId}": {
+      "schema": "MediaChunk",
+      "description": "Binary video chunks for season trailers"
+    },
+    "/campaigns/{campaignId}/trailers/{trailerId}/audioChunks/{chunkId}": {
+      "schema": "MediaChunk",
+      "description": "Binary custom audio chunks for season trailers"
+    },
+    "/characters/{characterId}": {
+      "schema": "Character",
+      "description": "Party character sheets"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/coopProfiles/{uid}": {
+      "schema": "CoopPlayerProfile",
+      "description": "Google-authenticated Co-op Multiplayer player profiles"
+    },
+    "/coopBans/{uid}": {
+      "schema": "CoopUserBan",
+      "description": "Admin-managed temporary and permanent Co-op Multiplayer bans"
+    },
+    "/coopTavernChat/{msgId}": {
+      "schema": "CoopTavernMessage",
+      "description": "Real-time Social Tavern chat, stories, recruitment, and admin announcements"
+    },
+    "/coopParties/{partyId}": {
+      "schema": "CoopParty",
+      "description": "Active Co-op Multiplayer parties, destination voting, quests, and synchronized combat"
+    },
+    "/coopInvites/{inviteId}": {
+      "schema": "CoopPartyInvite",
+      "description": "Direct real-player party recruitment invites"
+    },
+    "/coopPvpMatches/{matchId}": {
+      "schema": "CoopPvpMatch",
+      "description": "Consented Party vs. Party PvP matches and loot spoil claims"
+    },
+    "/coopWorldEvents/{eventId}": {
+      "schema": "CoopWorldBossEvent",
+      "description": "Recurring 4-hour Villain World Mini-Boss events with hardcore one-attempt tracking"
+    },
+    "/coopDirectMessages/{msgId}": {
+      "schema": "CoopDirectMessage",
+      "description": "Direct 1-on-1 player whispers initiated from the Co-op World Map"
+    },
+    "/coopTrades/{tradeId}": {
+      "schema": "CoopTrade",
+      "description": "Player-to-player live Item and Gold Gears trade sessions"
+    },
+    "/coopEvents/{eventId}": {
+      "schema": "CoopWorldEvent",
+      "description": "Admin-scheduled custom world events, holidays, festivals, flash sales, and roadmaps"
+    },
+    "/coopGuilds/{guildId}": {
+      "schema": "CoopGuild",
+      "description": "Permanent player guilds with map HQs, shared banks, private bars, and guild news"
+    },
+    "/coopHelpTickets/{ticketId}": {
+      "schema": "HelpSupportTicket",
+      "description": "Universal Help & Contact Admin support inbox tickets"
+    },
+    "/hostedSessions/{sessionId}": {
+      "schema": "HostedSession",
+      "description": "Session-scoped custom DM sessions with host-only administrative editing"
+    },
+    "/sessionInvites/{inviteCode}": {
+      "schema": "SessionInvite",
+      "description": "Exact-code invite lookup records for joining hosted sessions"
+    }
+  }
+}

@@ -1,0 +1,364 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isGoogleUser() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email == 'pleasefreepikachu@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isNotBanned() {
+      return isAdmin() || (
+        !exists(/databases/$(database)/documents/coopBans/$(request.auth.uid))
+        || get(/databases/$(database)/documents/coopBans/$(request.auth.uid)).data.active != true
+        || (
+          get(/databases/$(database)/documents/coopBans/$(request.auth.uid)).data.type == 'temporary'
+          && get(/databases/$(database)/documents/coopBans/$(request.auth.uid)).data.expiresAt is number
+          && get(/databases/$(database)/documents/coopBans/$(request.auth.uid)).data.expiresAt < request.time.toMillis()
+        )
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidHostedSession(data) {
+      return data.id is string && data.id.size() >= 2 && data.id.size() <= 128
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 64
+        && data.hostId is string && data.hostId.size() >= 1 && data.hostId.size() <= 128
+        && data.hostName is string && data.hostName.size() >= 1 && data.hostName.size() <= 64
+        && data.inviteCode is string && data.inviteCode.size() == 6
+        && data.inviteRevoked is bool
+        && data.hasPassword is bool
+        && (!('passcodeHash' in data) || (data.passcodeHash is string && data.passcodeHash.size() <= 128))
+        && data.memberUids is list && data.memberUids.size() >= 1 && data.memberUids.size() <= 30
+        && data.kickedUids is list && data.kickedUids.size() <= 50
+        && data.players is map
+        && data.scenes is list && data.scenes.size() <= 50
+        && data.activeSceneId is string && data.activeSceneId.size() <= 128
+        && data.npcs is list && data.npcs.size() <= 100
+        && data.diceOverrides is list && data.diceOverrides.size() <= 30
+        && data.createdAt is number
+        && data.updatedAt is number;
+    }
+
+    function isValidSessionInvite(data) {
+      return data.keys().hasAll(['code', 'sessionId', 'sessionName', 'hostId', 'hostName', 'hasPassword', 'revoked', 'updatedAt'])
+        && data.keys().hasOnly(['code', 'sessionId', 'sessionName', 'hostId', 'hostName', 'hasPassword', 'passcodeHash', 'revoked', 'updatedAt'])
+        && data.code is string && data.code.size() == 6
+        && data.sessionId is string && data.sessionId.size() >= 2 && data.sessionId.size() <= 128
+        && data.sessionName is string && data.sessionName.size() >= 2 && data.sessionName.size() <= 64
+        && data.hostId is string && data.hostId.size() >= 1 && data.hostId.size() <= 128
+        && data.hostName is string && data.hostName.size() >= 1 && data.hostName.size() <= 64
+        && data.hasPassword is bool
+        && (!('passcodeHash' in data) || (data.passcodeHash is string && data.passcodeHash.size() <= 128))
+        && data.revoked is bool
+        && data.updatedAt is number;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Shared campaign data for Dragorthia party
+    match /campaigns/{campaignId} {
+      allow read, write: if true; // Allows public or authenticated party access
+
+      match /{allSubcollections=**} {
+        allow read, write: if true;
+      }
+    }
+
+    // Characters collection
+    match /characters/{characterId} {
+      allow read, write: if true;
+    }
+
+    // Analytics logs
+    match /analytics/{eventId} {
+      allow read, write: if true;
+    }
+
+    // Compendium homebrew items
+    match /compendium/{itemId} {
+      allow read, write: if true;
+    }
+
+    // ========================================================
+    // CO-OP MULTIPLAYER COLLECTIONS (Google Auth + Admin Bans)
+    // ========================================================
+
+    match /coopProfiles/{uid} {
+      allow read: if isGoogleUser() || isAdmin();
+      allow create, update: if (isGoogleUser() && request.auth.uid == uid && isNotBanned()
+        && incoming().uid == uid
+        && incoming().username is string
+        && incoming().username.size() >= 2
+        && incoming().username.size() <= 36
+        && (!('avatarUrl' in incoming()) || (incoming().avatarUrl is string && incoming().avatarUrl.size() <= 450000))
+        && (!('alignmentScore' in incoming()) || (incoming().alignmentScore is number && incoming().alignmentScore >= -100 && incoming().alignmentScore <= 100)))
+        || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /coopBans/{uid} {
+      allow get: if (isGoogleUser() && request.auth.uid == uid) || isAdmin();
+      allow list, create, update, delete: if isAdmin();
+    }
+
+    match /coopTavernChat/{msgId} {
+      allow read: if isGoogleUser() || isAdmin();
+      allow create: if (isGoogleUser() && isNotBanned()
+        && incoming().uid == request.auth.uid
+        && incoming().text is string
+        && incoming().text.size() >= 1
+        && incoming().text.size() <= 800
+        && incoming().type in ['chat', 'story', 'recruit'])
+        || isAdmin();
+      allow update: if isAdmin();
+      allow delete: if (isGoogleUser() && existing().uid == request.auth.uid) || isAdmin();
+    }
+
+    match /coopParties/{partyId} {
+      allow read: if isGoogleUser() || isAdmin();
+      allow create: if (isGoogleUser() && isNotBanned()
+        && incoming().leaderUid == request.auth.uid
+        && incoming().maxMembers is number
+        && incoming().maxMembers >= 2
+        && incoming().maxMembers <= 4
+        && incoming().memberUids is list
+        && incoming().memberUids.size() <= 4
+        && request.auth.uid in incoming().memberUids)
+        || isAdmin();
+      allow update: if (isGoogleUser() && isNotBanned()
+        && incoming().memberUids is list
+        && incoming().memberUids.size() <= 4
+        && (
+          request.auth.uid in existing().memberUids
+          || (existing().visibility == 'public' && request.auth.uid in incoming().memberUids)
+          || (request.auth.uid in incoming().memberUids && existing().memberUids.size() < existing().maxMembers)
+        ))
+        || isAdmin();
+      allow delete: if (isGoogleUser() && existing().leaderUid == request.auth.uid) || isAdmin();
+    }
+
+    match /coopInvites/{inviteId} {
+      allow read: if isAdmin() || (isGoogleUser() && (existing().fromUid == request.auth.uid || existing().toUid == request.auth.uid));
+      allow create: if (isGoogleUser() && isNotBanned()
+        && incoming().fromUid == request.auth.uid
+        && incoming().toUid is string
+        && incoming().status == 'pending')
+        || isAdmin();
+      allow update, delete: if isAdmin() || (isGoogleUser() && (existing().fromUid == request.auth.uid || existing().toUid == request.auth.uid));
+    }
+
+    match /coopPvpMatches/{matchId} {
+      allow read: if isGoogleUser() || isAdmin();
+      allow create: if (isGoogleUser() && isNotBanned()
+        && incoming().initiatorUid == request.auth.uid
+        && incoming().participantUids is list
+        && request.auth.uid in incoming().participantUids
+        && incoming().status == 'pending_consent')
+        || isAdmin();
+      allow update: if (isGoogleUser() && isNotBanned()
+        && request.auth.uid in existing().participantUids)
+        || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /coopWorldEvents/{eventId} {
+      allow read: if isGoogleUser() || isAdmin();
+      allow create: if (isGoogleUser() && isNotBanned()
+        && incoming().cycleId is number
+        && incoming().villainId is string
+        && incoming().status == 'active')
+        || isAdmin();
+      allow update: if (isGoogleUser() && isNotBanned()) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /coopDirectMessages/{msgId} {
+      allow read: if isAdmin() || (isGoogleUser() && request.auth.uid in existing().participantUids);
+      allow create: if (isGoogleUser() && isNotBanned()
+        && incoming().fromUid == request.auth.uid
+        && incoming().participantUids is list
+        && incoming().participantUids.size() == 2
+        && request.auth.uid in incoming().participantUids
+        && incoming().text is string
+        && incoming().text.size() >= 1
+        && incoming().text.size() <= 600)
+        || isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (isGoogleUser() && existing().fromUid == request.auth.uid);
+    }
+
+    match /coopTrades/{tradeId} {
+      allow get: if isAdmin() || (isGoogleUser() && (resource == null || request.auth.uid in existing().participantUids));
+      allow list: if isAdmin() || (isGoogleUser() && request.auth.uid in existing().participantUids);
+      allow create: if (isGoogleUser() && isNotBanned()
+        && incoming().initiatorUid == request.auth.uid
+        && incoming().participantUids is list
+        && incoming().participantUids.size() == 2
+        && request.auth.uid in incoming().participantUids
+        && incoming().status == 'open')
+        || isAdmin();
+      allow update: if (isGoogleUser() && isNotBanned()
+        && request.auth.uid in existing().participantUids)
+        || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /coopEvents/{eventId} {
+      allow read: if isGoogleUser() || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /coopGuilds/{guildId} {
+      allow read: if isGoogleUser() || isAdmin();
+      allow create: if (isGoogleUser() && isNotBanned()
+        && incoming().ownerUid == request.auth.uid
+        && incoming().name is string
+        && incoming().name.size() >= 3
+        && incoming().name.size() <= 48
+        && incoming().maxMembers is number
+        && incoming().maxMembers <= 50
+        && incoming().memberUids is list
+        && incoming().memberUids.size() <= 50
+        && request.auth.uid in incoming().memberUids
+        && (!('emblemUrl' in incoming()) || (incoming().emblemUrl is string && incoming().emblemUrl.size() <= 350000)))
+        || isAdmin();
+      allow update: if (isGoogleUser() && isNotBanned()
+        && incoming().memberUids is list
+        && incoming().memberUids.size() <= 50
+        && (!('emblemUrl' in incoming()) || (incoming().emblemUrl is string && incoming().emblemUrl.size() <= 350000))
+        && (
+          request.auth.uid in existing().memberUids
+          || (existing().recruiting == true
+              && (!(request.auth.uid in existing().bannedUids))
+              && request.auth.uid in incoming().memberUids)
+        ))
+        || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /coopHelpTickets/{ticketId} {
+      allow read: if isAdmin() || (isAuthenticated() && existing().uid == request.auth.uid);
+      allow create: if incoming().subject is string
+        && incoming().subject.size() >= 1
+        && incoming().subject.size() <= 160
+        && incoming().message is string
+        && incoming().message.size() >= 1
+        && incoming().message.size() <= 2000;
+      allow update, delete: if isAdmin();
+    }
+
+    // ========================================================
+    // SESSION HUB & SESSION-SCOPED DM / ADMIN PERMISSIONS
+    // ========================================================
+
+    match /hostedSessions/{sessionId} {
+      allow get: if isAdmin() || (
+        isGoogleUser() && isValidId(sessionId) && (
+          request.auth.uid in existing().memberUids
+          || existing().hostId == request.auth.uid
+          || (!existing().inviteRevoked && !(request.auth.uid in existing().kickedUids))
+        )
+      );
+      allow list: if isAdmin() || (isGoogleUser() && request.auth.uid in existing().memberUids);
+      allow create: if isGoogleUser()
+        && isValidId(sessionId)
+        && isNotBanned()
+        && isValidHostedSession(incoming())
+        && incoming().id == sessionId
+        && incoming().hostId == request.auth.uid
+        && request.auth.uid in incoming().memberUids
+        && incoming().keys().hasAll([
+          'id', 'name', 'hostId', 'hostName', 'inviteCode', 'inviteRevoked',
+          'hasPassword', 'memberUids', 'kickedUids', 'players', 'scenes',
+          'activeSceneId', 'npcs', 'activeEncounter', 'diceOverrides', 'createdAt', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'id', 'name', 'hostId', 'hostName', 'inviteCode', 'inviteRevoked',
+          'hasPassword', 'passcodeHash', 'memberUids', 'kickedUids', 'players', 'scenes',
+          'activeSceneId', 'npcs', 'activeEncounter', 'diceOverrides', 'createdAt', 'updatedAt'
+        ]);
+      allow update: if isAdmin() || (
+        isGoogleUser()
+        && isValidId(sessionId)
+        && isNotBanned()
+        && isValidHostedSession(incoming())
+        && incoming().id == existing().id
+        && incoming().hostId == existing().hostId
+        && incoming().createdAt == existing().createdAt
+        && (
+          // Action 1: Host DM full session-scoped edit
+          (
+            existing().hostId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'inviteCode', 'inviteRevoked', 'hasPassword', 'passcodeHash',
+              'memberUids', 'kickedUids', 'players', 'scenes', 'activeSceneId',
+              'npcs', 'activeEncounter', 'diceOverrides', 'updatedAt'
+            ])
+          )
+          ||
+          // Action 2: Non-host player join or self-presence sync (cannot alter DM scenes/NPCs/invites/kicks)
+          (
+            !(request.auth.uid in existing().kickedUids)
+            && (!existing().inviteRevoked || request.auth.uid in existing().memberUids)
+            && request.auth.uid in incoming().memberUids
+            && incoming().diff(existing()).affectedKeys().hasOnly(['memberUids', 'players', 'updatedAt'])
+          )
+        )
+      );
+      allow delete: if isAdmin() || (isGoogleUser() && isValidId(sessionId) && existing().hostId == request.auth.uid);
+    }
+
+    match /sessionInvites/{inviteCode} {
+      allow get: if isAdmin() || (isGoogleUser() && isValidId(inviteCode));
+      allow list: if false;
+      allow create: if isGoogleUser()
+        && isValidId(inviteCode)
+        && isNotBanned()
+        && isValidSessionInvite(incoming())
+        && incoming().code == inviteCode
+        && incoming().hostId == request.auth.uid;
+      allow update: if isAdmin() || (
+        isGoogleUser()
+        && isValidId(inviteCode)
+        && isNotBanned()
+        && isValidSessionInvite(incoming())
+        && existing().hostId == request.auth.uid
+        && incoming().hostId == existing().hostId
+        && incoming().sessionId == existing().sessionId
+        && incoming().code == existing().code
+        && incoming().diff(existing()).affectedKeys().hasOnly(['sessionName', 'hasPassword', 'passcodeHash', 'revoked', 'updatedAt'])
+      );
+      allow delete: if isAdmin() || (isGoogleUser() && isValidId(inviteCode) && existing().hostId == request.auth.uid);
+    }
+  }
+}
+
